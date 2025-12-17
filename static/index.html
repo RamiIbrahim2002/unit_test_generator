@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Agent-AI - Génération automatique de tests unitaires à partir de dépôts Git">
+  <meta name="theme-color" content="#0a0a0f">
+  
+  <title>Agent-AI | Test Generator</title>
+  
+  <link rel="stylesheet" href="/static/css/styles.css">
+  
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1>⚡ Agent-AI</h1>
+      <p>Génération automatique de tests unitaires via LLM</p>
+    </header>
+    
+    <!-- Chat Interface -->
+    <section id="chat" aria-label="Zone de conversation">
+      <!-- Chat Header -->
+      <div class="chat-header">
+        <div class="status-dot" aria-hidden="true"></div>
+        <span>Prêt à analyser</span>
+      </div>
+      
+      <!-- Messages -->
+      <div id="messages" role="log" aria-live="polite">
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState">
+          <div class="icon">🧪</div>
+          <h3>Prêt à générer des tests</h3>
+          <p>Collez l'URL d'un dépôt Git ci-dessous pour analyser sa structure et générer des tests unitaires automatiquement.</p>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Input Form -->
+    <form id="urlForm" class="composer" autocomplete="off">
+      <input 
+        id="urlInput" 
+        type="url" 
+        placeholder="https://github.com/utilisateur/repo" 
+        aria-label="URL du dépôt Git"
+        required
+        spellcheck="false"
+      >
+      <button type="submit" id="submitBtn">
+        Analyser
+      </button>
+    </form>
+    
+    <!-- Status -->
+    <div id="status" role="status" aria-live="polite"></div>
+  </div>
+  
+  <script src="/static/js/chat.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+# Agent-AI Dependencies
+# Generated with best practices for reproducible builds
+
+# Web Framework
+fastapi>=0.109.0,<1.0.0
+uvicorn[standard]>=0.27.0,<1.0.0
+python-multipart>=0.0.9
+
+# LangChain for LLM orchestration
+langchain>=0.1.0,<1.0.0
+langchain-openai>=0.0.5,<1.0.0
+
+# Configuration & Validation
+python-dotenv>=1.0.0,<2.0.0
+pydantic>=2.5.0,<3.0.0
+pydantic-settings>=2.1.0,<3.0.0
+
+# Git operations
+gitpython>=3.1.40,<4.0.0
+
+# HTTP client (for OpenAI)
+httpx>=0.26.0,<1.0.0
+
+# Development dependencies (optional)
+# pytest>=7.4.0
+# pytest-asyncio>=0.23.0
+# black>=23.12.0
+# ruff>=0.1.9
