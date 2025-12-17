@@ -1,99 +1,141 @@
-# RamiIbrahim_Ing3Info3_td2_unit_test_generator 🧪
+# Unit Test Generator 🧪
 
-An intelligent agent that analyzes Git repository structures and automatically generates unit tests using OpenAI's LLM. Features a modern, cyberpunk-inspired web interface with real-time streaming responses.
+[![Demo Video](https://img.shields.io/badge/Watch-Demo-blue?style=for-the-badge&logo=loom)](https://www.loom.com/share/41e177076aa94a95902f8f85c36027f2)
+
+An intelligent AI agent that analyzes Git repository structures and automatically generates comprehensive unit tests using OpenAI's LLM. Features a modern, cyberpunk-inspired web interface with real-time streaming responses.
+
+## 🎥 Demo
+
+Watch the full demonstration:
+
+<div>
+  <a href="https://www.loom.com/share/41e177076aa94a95902f8f85c36027f2">
+    <img style="max-width:300px;" src="https://cdn.loom.com/sessions/thumbnails/41e177076aa94a95902f8f85c36027f2-with-play.gif">
+  </a>
+</div>
 
 ## ✨ Features
 
-- **Git Repository Analysis**: Clone and analyze any public Git repository
-- **Intelligent Test Planning**: Generates a structured test organization plan
-- **Multi-Language Support**: Supports Python, JavaScript/TypeScript, Java, C/C++, Go, Rust, Ruby, PHP, C#, Swift, and Kotlin
-- **Real-time Streaming**: Watch tests being generated in real-time
-- **Modern UI**: Dark theme with neon accents and smooth animations
-- **Security-First**: Input validation, CORS protection, and secure coding practices
+- 🔍 **Smart Repository Analysis**: Automatically clone and analyze any public Git repository
+- 🧠 **AI-Powered Test Planning**: Generates intelligent, structured test organization plans
+- 🌐 **Multi-Language Support**: Python, JavaScript/TypeScript, Java, C/C++, Go, Rust, Ruby, PHP, C#, Swift, and Kotlin
+- ⚡ **Real-time Streaming**: Watch tests being generated in real-time with Server-Sent Events (SSE)
+- 🎨 **Modern UI**: Cyberpunk-inspired dark theme with neon accents and smooth animations
+- 🔒 **Security-First**: Input validation, CORS protection, and secure coding practices
+- 📊 **Project Statistics**: File count, lines of code, and structure analysis
+- 🧹 **Smart Filtering**: Automatically excludes irrelevant files (node_modules, build artifacts, etc.)
 
 ## 🚀 Quick Start
 
 ### Prerequisites
 
-- Python 3.10+
-- Git
-- OpenAI API key
+- Python 3.10 or higher
+- Git installed on your system
+- OpenAI API key ([Get one here](https://platform.openai.com/api-keys))
 
 ### Installation
 
-1. Clone or navigate to the project directory:
+1. **Clone the repository:**
    ```bash
-   cd agent-ai
+   git clone git@github.com:RamiIbrahim2002/unit_test_generator.git
+   cd unit_test_generator
    ```
 
-2. Create a virtual environment:
+2. **Create and activate a virtual environment:**
    ```bash
+   # Linux/macOS
    python3 -m venv venv
-   source venv/bin/activate  # Linux/macOS
-   # or
-   .\venv\Scripts\Activate.ps1  # Windows PowerShell
+   source venv/bin/activate
+   
+   # Windows PowerShell
+   python -m venv venv
+   .\venv\Scripts\Activate.ps1
+   
+   # Windows CMD
+   python -m venv venv
+   .\venv\Scripts\activate.bat
    ```
 
-3. Install dependencies:
+3. **Install dependencies:**
    ```bash
    pip install -r requirements.txt
-   ```
+### Running the Application
 
-4. Configure environment variables:
-   ```bash
-   cp env.example .env
-   # Edit .env and add your OpenAI API key
-   ```
-
-### Running the Server
+Start the FastAPI server:
 
 ```bash
 uvicorn main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-The application will be available at `http://localhost:8000`
+The application will be available at:
+- **Web Interface**: `http://localhost:8000`
+- **API Documentation**: `http://localhost:8000/docs`
+- **Alternative API Docs**: `http://localhost:8000/redoc`
+   Then edit `.env` and add your OpenAI API key:
+   ```bash
+   OPENAI_API_KEY=sk-your-actual-api-key-here
+   ```
 
-## 📖 API Endpoints
+### Using the Web Interface
 
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/` | GET | Serve the web interface |
-| `/health` | GET | Health check endpoint |
-| `/api/info` | GET | API configuration info |
-| `/generate-tests?url_repo=<URL>` | GET | Generate tests for a repository (streaming) |
+1. Open `http://localhost:8000` in your browser
+2. Enter a public GitHub repository URL (e.g., `https://github.com/username/repository`)
+3. Click "Generate Tests" and watch the AI analyze and generate tests in real-time
 
-### Example Usage
+### API Usage Examples
 
 ```bash
 # Health check
 curl http://localhost:8000/health
 
-# Generate tests for a repository
-curl "http://localhost:8000/generate-tests?url_repo=https://github.com/user/repo"
-```
+# Get API info
+curl http://localhost:8000/api/info
 
+# Generate tests for a repository (streaming response)
+curl "http://localhost:8000/generate-tests?url_repo=https://github.com/pallets/flask"
+```📖 API Endpoints
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/` | GET | Serve the web interface |
 ## 🛠️ Project Structure
 
 ```
-agent-ai/
-├── main.py                 # FastAPI application entry point
-├── requirements.txt        # Python dependencies
-├── env.example            # Environment variables template
+unit_test_generator/
+├── main.py                          # FastAPI application entry point
+├── requirements.txt                 # Python dependencies
+├── env.example                      # Environment variables template
+├── .gitignore                       # Git ignore rules
 ├── src/
-│   ├── __init__.py        # Package initialization
-│   ├── config.py          # Configuration & settings management
-│   ├── github_loader.py   # Git operations (clone, validate, cleanup)
-│   ├── project_structure.py # Project structure analysis
-│   ├── structure_cleaner.py # Filter irrelevant files
-│   ├── test_file_police.py # Determine testable files
-│   ├── generate_plan.py   # Test plan generation via LLM
-│   ├── generate_unit_tests.py # Unit test generation via LLM
-│   └── generate_tests_by_file.py # Orchestrate test generation
+│   ├── __init__.py                 # Package initialization
+│   ├── config.py                   # Configuration & settings management
+│   ├── github_loader.py            # Git operations (clone, validate, cleanup)
+│   ├── project_structure.py        # Project structure analysis
+│   ├── structure_cleaner.py        # Filter irrelevant files
+│   ├── test_file_police.py         # Determine testable files
+│   ├── generate_plan.py            # Test plan generation via LLM
+│   ├── generate_unit_tests.py      # Unit test generation via LLM
+│   └── generate_tests_by_file.py   # Orchestrate test generation
 └── static/
-    ├── index.html         # Web interface
-    ├── css/styles.css     # Modern dark theme styles
-    └── js/chat.js         # Frontend JavaScript
+    ├── index.html                   # Web interface
+    ├── css/
+    │   └── styles.css              # Cyberpunk-inspired styles
+    └── js/
+        └── chat.js                  # Frontend JavaScript with SSE handling
 ```
+
+### Architecture Overview
+
+1. **FastAPI Backend**: Handles HTTP requests and streaming responses
+2. **LangChain Integration**: Manages LLM interactions with OpenAI
+3. **Git Operations**: Clones and analyzes repositories
+4. **Test Generation Pipeline**:
+   - Repository cloning and validation
+   - Project structure analysis
+   - Smart file filtering
+   - Test plan generation
+   - File-by-file test creation
+5. **Frontend**: Real-time SSE streaming with modern UI
 
 ## ⚙️ Configuration
 
@@ -162,10 +204,58 @@ The test generator supports the following programming languages:
 - Swift
 - Kotlin
 
+## 🐛 Troubleshooting
+
+### Common Issues
+
+**OpenAI API Key Error**
+```bash
+# Make sure your .env file has the correct key
+OPENAI_API_KEY=sk-your-actual-key
+```
+
+**Port Already in Use**
+```bash
+# Use a different port
+uvicorn main:app --reload --port 8001
+```
+
+**Git Clone Timeout**
+```bash
+# Increase timeout in .env
+GIT_TIMEOUT=60
+```
+
+**Module Not Found**
+```bash
+# Ensure virtual environment is activated and dependencies installed
+source venv/bin/activate  # or .\venv\Scripts\activate on Windows
+pip install -r requirements.txt
+```
+
+## 🤝 Contributing
+
+Contributions are welcome! Feel free to:
+
+- Report bugs
+- Suggest features
+- Submit pull requests
+
 ## 📄 License
 
 This project is for educational purposes as part of the TD2 Unit Test Generator assignment.
 
 ## 👤 Author
 
-Rami Ibrahim - Ing3Info3 TD2
+**Rami Ibrahim**  
+Ing3Info3 - TD2 Unit Test Generator
+
+---
+
+<div align="center">
+  
+[![GitHub](https://img.shields.io/badge/GitHub-RamiIbrahim2002-181717?style=flat&logo=github)](https://github.com/RamiIbrahim2002)
+
+Made with ❤️ using FastAPI, LangChain, and OpenAI
+
+</div>
